@@ -1,0 +1,44 @@
+import { Box, Card } from "@mui/material";
+import { DataGrid, type GridColDef } from "@mui/x-data-grid";
+import type { Year } from "../../../shared/types/Year";
+
+interface YearsWithMultipleWinnersCardProps {
+  loading: boolean;
+  rows: Year[];
+  columns: GridColDef<Year>[];
+}
+
+const YearsWithMultipleWinnersCard = ({
+  loading,
+  rows,
+  columns,
+}: YearsWithMultipleWinnersCardProps) => {
+  return (
+    <Card sx={{ padding: "2%" }}>
+      {loading ? (
+        <p>Carregando...</p>
+      ) : (
+        <Box>
+          {rows.length > 0 && (
+            <DataGrid
+              getRowId={(row) => row.year}
+              rows={rows}
+              columns={columns}
+              initialState={{
+                pagination: {
+                  paginationModel: {
+                    pageSize: 5,
+                  },
+                },
+              }}
+              pageSizeOptions={[5]}
+              disableRowSelectionOnClick
+            />
+          )}
+        </Box>
+      )}
+    </Card>
+  );
+};
+
+export default YearsWithMultipleWinnersCard;

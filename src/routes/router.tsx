@@ -1,14 +1,25 @@
 import { createBrowserRouter } from "react-router";
 import Dashboard from "../pages/Dashboard/Dashboard";
-import MoviesList from "../pages/MoviesList/MoviesList";
+import MovieList from "../pages/MoviesList/MoviesList";
+import Container from "../shared/components/Container/Container";
 
-export const router = createBrowserRouter([
+const router = createBrowserRouter([
   {
     path: "/",
-    element: <Dashboard />,
+    element: (
+      <Container>
+        <Dashboard />
+      </Container>
+    ),
   },
   {
     path: "/list",
-    element: <MoviesList />,
+    element: (
+      <Container>
+        <MovieList />
+      </Container>
+    ),
   },
 ]);
+
+export default router;

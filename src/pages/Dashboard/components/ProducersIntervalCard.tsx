@@ -16,7 +16,7 @@ const ProducersIntervalCard = ({
   columns,
 }: ProducersIntervalCardProps) => {
   return (
-    <Card sx={{ padding: "2%" }}>
+    <Card sx={{ padding: "2%", flex: 1 }}>
       {loading ? (
         <p>Carregando...</p>
       ) : (

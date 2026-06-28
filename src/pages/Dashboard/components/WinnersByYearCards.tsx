@@ -20,9 +20,10 @@ const WinnersByYearCards = ({
   setYear,
 }: WinnersByYearCardsProps) => {
   return (
-    <Card sx={{ padding: "2%" }}>
+    <Card sx={{ padding: "2%", flex: 1 }}>
       <TextField
         label="Ano"
+        size="small"
         value={inputYear || ""}
         onChange={(e) => setInputYear(Number(e.target.value))}
       />
@@ -37,6 +38,7 @@ const WinnersByYearCards = ({
       ) : (
         rows && (
           <DataGrid
+            sx={{ height: "auto" }}
             getRowId={(row) => row.title}
             rows={rows}
             columns={columns}

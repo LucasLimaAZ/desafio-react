@@ -14,7 +14,7 @@ const StudiosByWinCountCard = ({
   columns,
 }: StudiosByWinCountCardProps) => {
   return (
-    <Card sx={{ padding: "2%" }}>
+    <Card sx={{ padding: "2%", flex: 1 }}>
       {loading ? (
         <p>Carregando...</p>
       ) : (

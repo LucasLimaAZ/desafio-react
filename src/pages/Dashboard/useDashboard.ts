@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { dashboardService } from "./dashboard.service.ts";
 import type { GridColDef } from "@mui/x-data-grid";
-import type { Year } from "../../shared/types/Year.ts";
+import type { Year } from "../../shared/types/year.ts";
 import type { Studio } from "../../shared/types/studio.ts";
 import type { Producer } from "../../shared/types/producer.ts";
 import { useState } from "react";

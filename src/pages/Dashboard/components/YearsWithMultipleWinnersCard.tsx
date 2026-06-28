@@ -1,6 +1,6 @@
 import { Box, Card } from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
-import type { Year } from "../../../shared/types/Year";
+import type { Year } from "../../../shared/types/year";
 
 interface YearsWithMultipleWinnersCardProps {
   loading: boolean;
@@ -14,7 +14,7 @@ const YearsWithMultipleWinnersCard = ({
   columns,
 }: YearsWithMultipleWinnersCardProps) => {
   return (
-    <Card sx={{ padding: "2%" }}>
+    <Card sx={{ padding: "2%", flex: 1 }}>
       {loading ? (
         <p>Carregando...</p>
       ) : (

@@ -1,4 +1,4 @@
-import { Box, Card } from "@mui/material";
+import { Box, Card, Typography } from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import type { Studio } from "../../../shared/types/studio";
 
@@ -19,6 +19,9 @@ const StudiosByWinCountCard = ({
         <p>Carregando...</p>
       ) : (
         <Box>
+          <Typography sx={{ fontSize: "28px", marginBottom: "8px" }}>
+            Top 3 studios com mais vencedores
+          </Typography>
           {rows.length > 0 && (
             <DataGrid
               getRowId={(row) => row.name}
@@ -27,11 +30,10 @@ const StudiosByWinCountCard = ({
               initialState={{
                 pagination: {
                   paginationModel: {
-                    pageSize: 5,
+                    pageSize: 3,
                   },
                 },
               }}
-              pageSizeOptions={[5]}
               disableRowSelectionOnClick
             />
           )}

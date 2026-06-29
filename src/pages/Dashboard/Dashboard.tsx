@@ -22,7 +22,16 @@ const Dashboard = () => {
 
   return (
     <>
-      <Box sx={{ display: "flex", gap: 2 }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: {
+            md: "column",
+            lg: "row",
+          },
+          gap: 2,
+        }}
+      >
         <YearsWithMultipleWinnersCard
           loading={yearsWithMultipleWinners.isLoading}
           rows={yearsWithMultipleWinners.data ?? []}
@@ -34,7 +43,17 @@ const Dashboard = () => {
           columns={columnsStudios}
         />
       </Box>
-      <Box sx={{ display: "flex", gap: 2, marginTop: "32px" }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: {
+            md: "column",
+            lg: "row",
+          },
+          gap: 2,
+          mt: 4,
+        }}
+      >
         <ProducersIntervalCard
           loading={maxMinWinIntervalForProducers.isLoading}
           rowsMin={maxMinWinIntervalForProducers.data?.min ?? []}

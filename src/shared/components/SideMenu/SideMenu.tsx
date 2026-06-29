@@ -12,8 +12,19 @@ const SideMenu = () => {
     },
   };
 
+  const shadoStyle =
+    "0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)";
+
   return (
-    <Box sx={{ backgroundColor: "lightgray", width: "200px", height: "100%" }}>
+    <Box
+      sx={{
+        backgroundColor: "#fff",
+        width: "200px",
+        minWidth: "130px",
+        height: "100%",
+        boxShadow: shadoStyle,
+      }}
+    >
       <Typography sx={menuItemStyle} onClick={() => navigate("/")}>
         Dashboard
       </Typography>

@@ -1,4 +1,4 @@
-import { Button, Card, TextField } from "@mui/material";
+import { Button, Card, TextField, Typography } from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import type { Movie } from "../../../shared/types/movie";
 
@@ -20,7 +20,10 @@ const WinnersByYearCards = ({
   setYear,
 }: WinnersByYearCardsProps) => {
   return (
-    <Card sx={{ padding: "2%", flex: 1 }}>
+    <Card sx={{ padding: "2%", flex: 1, marginBottom: "32px" }}>
+      <Typography sx={{ fontSize: "28px", marginBottom: "8px" }}>
+        Listar vencedores por ano
+      </Typography>
       <TextField
         label="Ano"
         size="small"
@@ -28,6 +31,7 @@ const WinnersByYearCards = ({
         onChange={(e) => setInputYear(Number(e.target.value))}
       />
       <Button
+        sx={{ marginLeft: "8px" }}
         variant="contained"
         onClick={() => setYear(inputYear ? Number(inputYear) : null)}
       >
@@ -38,7 +42,7 @@ const WinnersByYearCards = ({
       ) : (
         rows && (
           <DataGrid
-            sx={{ height: "auto" }}
+            sx={{ height: "auto", marginTop: "16px" }}
             getRowId={(row) => row.title}
             rows={rows}
             columns={columns}

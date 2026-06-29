@@ -8,7 +8,7 @@ const Container: React.FC<{ children: React.ReactElement }> = ({
   return (
     <Box>
       <TopBar />
-      <Box sx={{ display: "flex", height: "calc(100vh - 64px)" }}>
+      <Box sx={{ display: "flex", height: "100vh" }}>
         <SideMenu />
         <Box sx={{ flexGrow: 1, p: 2 }}>{children}</Box>
       </Box>

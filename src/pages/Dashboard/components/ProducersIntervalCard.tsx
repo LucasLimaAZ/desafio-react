@@ -1,4 +1,4 @@
-import { Box, Card } from "@mui/material";
+import { Box, Card, Typography } from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import type { Producer } from "../../../shared/types/producer";
 
@@ -16,45 +16,54 @@ const ProducersIntervalCard = ({
   columns,
 }: ProducersIntervalCardProps) => {
   return (
-    <Card sx={{ padding: "2%", flex: 1 }}>
+    <Card sx={{ padding: "2%", flex: 1, marginBottom: "32px" }}>
       {loading ? (
         <p>Carregando...</p>
       ) : (
         <>
           <Box>
+            <Typography sx={{ fontSize: "28px", marginBottom: "8px" }}>
+              Produtores com maior e menor intervalo entre vitórias
+            </Typography>
             {rowsMin.length > 0 && (
-              <DataGrid
-                getRowId={(row) => row.producer}
-                rows={rowsMin}
-                columns={columns}
-                initialState={{
-                  pagination: {
-                    paginationModel: {
-                      pageSize: 5,
+              <>
+                <Typography>Menor intervalo</Typography>
+                <DataGrid
+                  getRowId={(row) => row.producer}
+                  rows={rowsMin}
+                  columns={columns}
+                  initialState={{
+                    pagination: {
+                      paginationModel: {
+                        pageSize: 5,
+                      },
                     },
-                  },
-                }}
-                pageSizeOptions={[5]}
-                disableRowSelectionOnClick
-              />
+                  }}
+                  pageSizeOptions={[5]}
+                  disableRowSelectionOnClick
+                />
+              </>
             )}
           </Box>
-          <Box>
+          <Box sx={{ marginTop: "16px" }}>
             {rowsMax.length > 0 && (
-              <DataGrid
-                getRowId={(row) => row.producer}
-                rows={rowsMax}
-                columns={columns}
-                initialState={{
-                  pagination: {
-                    paginationModel: {
-                      pageSize: 5,
+              <>
+                <Typography>Maior intervalo</Typography>
+                <DataGrid
+                  getRowId={(row) => row.producer}
+                  rows={rowsMax}
+                  columns={columns}
+                  initialState={{
+                    pagination: {
+                      paginationModel: {
+                        pageSize: 5,
+                      },
                     },
-                  },
-                }}
-                pageSizeOptions={[5]}
-                disableRowSelectionOnClick
-              />
+                  }}
+                  pageSizeOptions={[5]}
+                  disableRowSelectionOnClick
+                />
+              </>
             )}
           </Box>
         </>

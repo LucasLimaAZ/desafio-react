@@ -7,7 +7,7 @@ import type { Year } from "../../shared/types/year";
 export const dashboardService = {
   async getYearsWithMultipleWinners(): Promise<Year[]> {
     const response = await httpClient.get<{ years: Year[] }>(
-      "/yearsWithMultipleWinners",
+      "/movies/yearsWithMultipleWinners",
     );
 
     return response.data.years;
@@ -15,10 +15,10 @@ export const dashboardService = {
 
   async getStudiosByWinCount(): Promise<Studio[]> {
     const response = await httpClient.get<{ studios: Studio[] }>(
-      "/studiosWithWinCount",
+      "/movies/studiosWithWinCount",
     );
 
-    return response.data.studios;
+    return response.data.studios.slice(0, 3);
   },
 
   async getMaxMinWinIntervalForProducers(): Promise<{
@@ -26,7 +26,7 @@ export const dashboardService = {
     max: Producer[];
   }> {
     const response = await httpClient.get<{ min: Producer[]; max: Producer[] }>(
-      "/maxMinWinIntervalForProducers",
+      "/movies/maxMinWinIntervalForProducers",
     );
 
     return response.data;
@@ -34,7 +34,7 @@ export const dashboardService = {
 
   async getWinnersByYear(year: number): Promise<Movie[]> {
     const response = await httpClient.get<Movie[]>(
-      `/winnersByYear?year=${year}`,
+      `/movies/winnersByYear?year=${year}`,
     );
 
     return response.data;

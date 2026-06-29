@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const baseURL = "https://challenge.outsera.tech/api/movies";
+const baseURL = "https://challenge.outsera.tech/api";
 
 export const httpClient = axios.create({
   baseURL,

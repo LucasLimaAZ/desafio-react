@@ -30,7 +30,9 @@ describe("dashboardService", () => {
 
     const result = await dashboardService.getYearsWithMultipleWinners();
 
-    expect(httpClient.get).toHaveBeenCalledWith("/yearsWithMultipleWinners");
+    expect(httpClient.get).toHaveBeenCalledWith(
+      "/movies/yearsWithMultipleWinners",
+    );
     expect(result).toEqual(response.data.years);
   });
 
@@ -50,7 +52,7 @@ describe("dashboardService", () => {
 
     const result = await dashboardService.getStudiosByWinCount();
 
-    expect(httpClient.get).toHaveBeenCalledWith("/studiosWithWinCount");
+    expect(httpClient.get).toHaveBeenCalledWith("/movies/studiosWithWinCount");
     expect(result).toEqual(response.data.studios);
   });
 
@@ -81,7 +83,7 @@ describe("dashboardService", () => {
     const result = await dashboardService.getMaxMinWinIntervalForProducers();
 
     expect(httpClient.get).toHaveBeenCalledWith(
-      "/maxMinWinIntervalForProducers",
+      "/movies/maxMinWinIntervalForProducers",
     );
     expect(result).toEqual(response.data);
   });
@@ -102,7 +104,9 @@ describe("dashboardService", () => {
 
     const result = await dashboardService.getWinnersByYear(2002);
 
-    expect(httpClient.get).toHaveBeenCalledWith("/winnersByYear?year=2002");
+    expect(httpClient.get).toHaveBeenCalledWith(
+      "/movies/winnersByYear?year=2002",
+    );
     expect(result).toEqual(response.data);
   });
 });

@@ -70,18 +70,6 @@ Executar todos os testes:
 npm run test
 ```
 
-Executar em modo watch:
-
-```bash
-npm run test:watch
-```
-
-Gerar relatório de cobertura (caso configurado):
-
-```bash
-npm run test:coverage
-```
-
 ## Estrutura do projeto
 
 ```

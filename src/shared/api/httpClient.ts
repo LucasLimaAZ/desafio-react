@@ -1,9 +1,7 @@
 import axios from "axios";
 
-const baseURL = "https://challenge.outsera.tech/api";
-
 export const httpClient = axios.create({
-  baseURL,
+  baseURL: import.meta.env.VITE_API_URL,
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",

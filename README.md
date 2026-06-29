@@ -1,75 +1,118 @@
-# React + TypeScript + Vite
+# Desafio React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação desenvolvida como parte de um desafio técnico utilizando React, TypeScript, Vite, React Query e Material UI.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- TypeScript
+- Vite
+- React Query (@tanstack/react-query)
+- Material UI
+- Axios
+- Vitest
+- Testing Library
 
-## React Compiler
+## Pré-requisitos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 20 ou superior
+- npm
 
-## Expanding the ESLint configuration
+## Instalação
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Clone o repositório:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone <url-do-repositorio>
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Acesse a pasta do projeto:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+cd desafio-react
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Instale as dependências:
+
+```bash
+npm install
+```
+
+## Configuração
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+VITE_API_URL=https://sua-api.com/api
+```
+
+Substitua o valor pela URL da API que será utilizada.
+
+## Executando a aplicação
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível em:
 
 ```
+http://localhost:5173
+```
+
+## Executando os testes
+
+Executar todos os testes:
+
+```bash
+npm run test
+```
+
+Executar em modo watch:
+
+```bash
+npm run test:watch
+```
+
+Gerar relatório de cobertura (caso configurado):
+
+```bash
+npm run test:coverage
+```
+
+## Estrutura do projeto
+
+```
+src
+├── pages
+│   ├── Dashboard
+│   │   └── components
+│   └── MoviesList
+├── shared
+│   ├── api
+│   ├── components
+│   ├── types
+│   └── ...
+└── ...
+```
+
+## Arquitetura
+
+O projeto foi organizado seguindo uma separação de responsabilidades:
+
+- **Pages**: organização das funcionalidades da aplicação.
+- **Components**: componentes reutilizáveis compartilhados (`shared/components`) e componentes específicos de cada página (`pages/**/components`).
+- **Hooks**: gerenciamento de estado e regras de negócio.
+- **Services**: comunicação com a API.
+- **Shared**: cliente HTTP, tipos e recursos compartilhados.
+
+## Funcionalidades
+
+- Dashboard com indicadores.
+- Listagem paginada de filmes.
+- Filtro por ano.
+- Filtro por vencedor.
+- Consumo da API utilizando React Query.
+- Testes unitários para componentes, hooks e services.
